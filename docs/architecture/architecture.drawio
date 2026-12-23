@@ -1,0 +1,237 @@
+<mxfile host="app.diagrams.net" pages="2">
+  <diagram id="vue-globale" name="1 - Vue globale">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#1a1a1a;" value="DataShare — Vue globale de l&#39;architecture" vertex="1">
+          <mxGeometry height="35" width="1080" x="40" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="user" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#333333;fontSize=14;fontColor=#1a1a1a;" value="Utilisateur connecté" vertex="1">
+          <mxGeometry height="60" width="35" x="230" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="recipient" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#333333;fontSize=14;fontColor=#1a1a1a;" value="Destinataire du lien (sans compte)" vertex="1">
+          <mxGeometry height="60" width="35" x="690" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="zone-browser" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#999999;fontSize=14;fontColor=#555555;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;arcSize=6;" value="Navigateur" vertex="1">
+          <mxGeometry height="120" width="860" x="40" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="front" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#1a1a1a;" value="&lt;b&gt;Front Angular 19&lt;/b&gt;&lt;br&gt;application web responsive" vertex="1">
+          <mxGeometry height="70" width="340" x="300" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="e-user-front" edge="1" parent="1" source="user" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=12;fontColor=#333333;strokeColor=#333333;labelBackgroundColor=#ffffff;" target="front" value="dépose et gère ses fichiers">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="248" y="200" />
+              <mxPoint x="380" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-recipient-front" edge="1" parent="1" source="recipient" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=12;fontColor=#333333;strokeColor=#333333;labelBackgroundColor=#ffffff;" target="front" value="ouvre le lien reçu (sans compte)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="708" y="200" />
+              <mxPoint x="560" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zone-server" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#999999;fontSize=14;fontColor=#555555;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;arcSize=4;" value="Serveur (PC de dev)" vertex="1">
+          <mxGeometry height="410" width="860" x="40" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="zone-api" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f9f1;strokeColor=#82b366;fontSize=14;fontStyle=1;fontColor=#1a1a1a;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;arcSize=6;" value="API Spring Boot 3 · Java 21" vertex="1">
+          <mxGeometry height="150" width="780" x="80" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="api-rest" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontColor=#1a1a1a;" value="&lt;b&gt;API REST /api&lt;/b&gt;&lt;br&gt;controllers · services · repositories" vertex="1">
+          <mxGeometry height="70" width="340" x="130" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="purge" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontColor=#1a1a1a;" value="&lt;b&gt;Job de purge&lt;/b&gt;&lt;br&gt;planifié, une fois par jour" vertex="1">
+          <mxGeometry height="70" width="250" x="570" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="e-front-api" edge="1" parent="1" source="front" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=12;fontColor=#333333;strokeColor=#333333;strokeWidth=2;labelBackgroundColor=#ffffff;" target="api-rest" value="HTTPS · REST / JSON · Authorization: Bearer JWT">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="470" y="345" />
+              <mxPoint x="300" y="345" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-purge-api" edge="1" parent="1" source="purge" style="html=1;fontSize=12;fontColor=#333333;strokeColor=#333333;dashed=1;labelBackgroundColor=#ffffff;" target="api-rest" value="appelle le service&lt;br&gt;de fichiers">
+          <mxGeometry relative="1" y="-25" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="storage" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontColor=#1a1a1a;" value="&lt;b&gt;Stockage local&lt;/b&gt;&lt;br&gt;dossier storage/&lt;br&gt;(les fichiers)" vertex="1">
+          <mxGeometry height="90" width="220" x="130" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="compose1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#2496ED;fontSize=12;fontColor=#2496ED;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;arcSize=6;" value="Docker Compose" vertex="1">
+          <mxGeometry height="150" width="280" x="530" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="postgres" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontColor=#1a1a1a;" value="&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;br&gt;(les métadonnées)" vertex="1">
+          <mxGeometry height="100" width="220" x="560" y="665" as="geometry" />
+        </mxCell>
+        <mxCell id="e-api-storage" edge="1" parent="1" source="api-rest" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=12;fontColor=#333333;strokeColor=#333333;labelBackgroundColor=#ffffff;" target="storage" value="E/S disque">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-api-postgres" edge="1" parent="1" source="api-rest" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=12;fontColor=#333333;strokeColor=#333333;labelBackgroundColor=#ffffff;" target="postgres" value="JDBC (JPA)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="610" />
+              <mxPoint x="670" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontSize=14;fontStyle=1;fontColor=#1a1a1a;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;arcSize=4;" value="Légende" vertex="1">
+          <mxGeometry height="290" width="210" x="930" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="lg-front" parent="1" style="rounded=1;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="" vertex="1">
+          <mxGeometry height="20" width="30" x="945" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="lg-front-t" parent="1" style="text;html=1;fontSize=12;fontColor=#1a1a1a;align=left;verticalAlign=middle;" value="Front" vertex="1">
+          <mxGeometry height="20" width="140" x="985" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="lg-back" parent="1" style="rounded=1;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="" vertex="1">
+          <mxGeometry height="20" width="30" x="945" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="lg-back-t" parent="1" style="text;html=1;fontSize=12;fontColor=#1a1a1a;align=left;verticalAlign=middle;" value="Back (API)" vertex="1">
+          <mxGeometry height="20" width="140" x="985" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="lg-data" parent="1" style="rounded=1;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="" vertex="1">
+          <mxGeometry height="20" width="30" x="945" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="lg-data-t" parent="1" style="text;html=1;fontSize=12;fontColor=#1a1a1a;align=left;verticalAlign=middle;" value="Données" vertex="1">
+          <mxGeometry height="20" width="140" x="985" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="lg-zone" parent="1" style="rounded=1;html=1;dashed=1;fillColor=none;strokeColor=#999999;" value="" vertex="1">
+          <mxGeometry height="20" width="30" x="945" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="lg-zone-t" parent="1" style="text;html=1;fontSize=12;fontColor=#1a1a1a;align=left;verticalAlign=middle;" value="Zone d&#39;exécution" vertex="1">
+          <mxGeometry height="20" width="140" x="985" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="lg-req" edge="1" parent="1" style="endArrow=classic;html=1;strokeColor=#333333;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="945" y="380" as="sourcePoint" />
+            <mxPoint x="975" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lg-req-t" parent="1" style="text;html=1;fontSize=12;fontColor=#1a1a1a;align=left;verticalAlign=middle;" value="Requête / accès" vertex="1">
+          <mxGeometry height="20" width="140" x="985" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="lg-sched" edge="1" parent="1" style="endArrow=classic;html=1;dashed=1;strokeColor=#333333;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="945" y="415" as="sourcePoint" />
+            <mxPoint x="975" y="415" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lg-sched-t" parent="1" style="text;html=1;fontSize=12;fontColor=#1a1a1a;align=left;verticalAlign=middle;" value="Tâche planifiée" vertex="1">
+          <mxGeometry height="20" width="140" x="985" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="lg-compose" parent="1" style="rounded=1;html=1;dashed=1;fillColor=none;strokeColor=#2496ED;" value="" vertex="1">
+          <mxGeometry height="20" width="30" x="945" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="lg-compose-t" parent="1" style="text;html=1;fontSize=12;fontColor=#1a1a1a;align=left;verticalAlign=middle;" value="Docker Compose" vertex="1">
+          <mxGeometry height="20" width="140" x="985" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="note-https" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontColor=#1a1a1a;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;arcSize=6;" value="&lt;b&gt;HTTPS&lt;/b&gt;&lt;br&gt;En local : HTTP.&lt;br&gt;En production : HTTPS assuré par un reverse proxy (Nginx) placé devant le front et l&#39;API." vertex="1">
+          <mxGeometry height="120" width="210" x="930" y="500" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="zoom-couches" name="2 - Zoom sur les couches">
+    <mxGraphModel dx="1722" dy="809" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="z-title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#1a1a1a;" value="DataShare — Zoom sur les couches front et back" vertex="1">
+          <mxGeometry height="35" width="1080" x="40" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="z-front" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#9673a6;fontSize=14;fontStyle=1;fontColor=#1a1a1a;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;arcSize=6;" value="Front Angular (navigateur)" vertex="1">
+          <mxGeometry height="170" width="1080" x="40" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="f-guard" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#1a1a1a;" value="&lt;b&gt;Guard&lt;/b&gt;&lt;br&gt;protège « Mon espace »" vertex="1">
+          <mxGeometry height="80" width="230" x="70" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="f-pages" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#1a1a1a;" value="&lt;b&gt;Pages&lt;/b&gt;&lt;br&gt;connexion, inscription, upload, téléchargement, mon espace" vertex="1">
+          <mxGeometry height="80" width="230" x="330" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="f-services" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#1a1a1a;" value="&lt;b&gt;Services HTTP&lt;/b&gt;&lt;br&gt;AuthService, FileService" vertex="1">
+          <mxGeometry height="80" width="230" x="590" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="f-interceptor" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#1a1a1a;" value="&lt;b&gt;Intercepteur JWT&lt;/b&gt;&lt;br&gt;ajoute le token à chaque requête" vertex="1">
+          <mxGeometry height="80" width="230" x="850" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ef1" edge="1" parent="1" source="f-guard" style="html=1;strokeColor=#333333;" target="f-pages">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ef2" edge="1" parent="1" source="f-pages" style="html=1;strokeColor=#333333;" target="f-services">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ef3" edge="1" parent="1" source="f-services" style="html=1;strokeColor=#333333;" target="f-interceptor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="z-back" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#82b366;fontSize=14;fontStyle=1;fontColor=#1a1a1a;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;arcSize=5;" value="API Spring Boot (serveur)" vertex="1">
+          <mxGeometry height="260" width="1080" x="40" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="b-filter" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontColor=#1a1a1a;" value="&lt;b&gt;Filtre JWT&lt;/b&gt;&lt;br&gt;vérifie le token" vertex="1">
+          <mxGeometry height="80" width="230" x="850" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="b-controllers" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontColor=#1a1a1a;" value="&lt;b&gt;Controllers&lt;/b&gt;&lt;br&gt;reçoit la requête, valide le DTO" vertex="1">
+          <mxGeometry height="80" width="230" x="590" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="b-services" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontColor=#1a1a1a;" value="&lt;b&gt;Services&lt;/b&gt;&lt;br&gt;logique métier : taille, type, lien, hash.&lt;br&gt;Mapper convertit DTO en entité" vertex="1">
+          <mxGeometry height="80" width="230" x="330" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="b-repos" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontColor=#1a1a1a;" value="&lt;b&gt;Repositories&lt;/b&gt;&lt;br&gt;Spring Data JPA" vertex="1">
+          <mxGeometry height="80" width="230" x="70" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="b-purge" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontColor=#1a1a1a;" value="&lt;b&gt;Job de purge&lt;/b&gt;&lt;br&gt;planifié, une fois par jour" vertex="1">
+          <mxGeometry height="70" width="230" x="590" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="e-int-filter" edge="1" parent="1" source="f-interceptor" style="html=1;fontSize=12;fontColor=#333333;strokeColor=#333333;strokeWidth=2;labelBackgroundColor=#ffffff;" target="b-filter" value="HTTPS · REST / JSON · Bearer JWT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb1" edge="1" parent="1" source="b-filter" style="html=1;strokeColor=#333333;" target="b-controllers">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb2" edge="1" parent="1" source="b-controllers" style="html=1;strokeColor=#333333;" target="b-services">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb3" edge="1" parent="1" source="b-services" style="html=1;strokeColor=#333333;" target="b-repos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb4" edge="1" parent="1" source="b-purge" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#333333;dashed=1;" target="b-services">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="445" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="z-data" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#666666;fontSize=14;fontStyle=1;fontColor=#1a1a1a;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;arcSize=6;" value="Données" vertex="1">
+          <mxGeometry height="160" width="1080" x="40" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="compose2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#2496ED;fontSize=12;fontColor=#2496ED;align=left;verticalAlign=top;spacingLeft=8;spacingTop=2;arcSize=6;" value="Docker Compose" vertex="1">
+          <mxGeometry height="122" width="230" x="70" y="652" as="geometry" />
+        </mxCell>
+        <mxCell id="d-postgres" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontColor=#1a1a1a;" value="&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;br&gt;métadonnées" vertex="1">
+          <mxGeometry height="88" width="190" x="90" y="678" as="geometry" />
+        </mxCell>
+        <mxCell id="d-storage" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontColor=#1a1a1a;" value="&lt;b&gt;Stockage local&lt;/b&gt;&lt;br&gt;dossier storage/ (fichiers)" vertex="1">
+          <mxGeometry height="80" width="230" x="330" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="ed1" edge="1" parent="1" source="b-repos" style="html=1;fontSize=12;fontColor=#333333;strokeColor=#333333;labelBackgroundColor=#ffffff;" target="d-postgres" value="JDBC">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed2" edge="1" parent="1" source="b-services" style="html=1;fontSize=12;fontColor=#333333;strokeColor=#333333;labelBackgroundColor=#ffffff;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" target="d-storage" value="E/S disque">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="z-legend" parent="1" style="text;html=1;fontSize=12;fontColor=#555555;align=left;verticalAlign=middle;" value="Violet : front · Vert : back · Gris : données · Flèche en pointillés : tâche planifiée ·&lt;div&gt;&amp;nbsp;Cadre bleu : Docker Compose&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="500" x="600" y="665" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
