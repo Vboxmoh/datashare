@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: datashare
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  docker:
+    compose:
+      lifecycle-management: start-only
