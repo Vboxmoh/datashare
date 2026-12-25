@@ -1,5 +1,7 @@
 package com.openclassrooms.datashare.controller;
 
+import com.openclassrooms.datashare.dto.LoginRequest;
+import com.openclassrooms.datashare.dto.LoginResponse;
 import com.openclassrooms.datashare.dto.RegisterRequest;
 import com.openclassrooms.datashare.dto.UserResponse;
 import com.openclassrooms.datashare.service.AuthService;
@@ -22,5 +24,10 @@ public class AuthController {
     @PostMapping("/register")
     public ResponseEntity<UserResponse> register(@Valid @RequestBody RegisterRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(authService.register(request));
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest request) {
+        return ResponseEntity.ok(authService.login(request));
     }
 }

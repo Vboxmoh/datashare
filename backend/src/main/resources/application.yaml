@@ -1,6 +1,8 @@
 spring:
   application:
     name: datashare
+  config:
+    import: optional:file:.env[.properties]
   jpa:
     hibernate:
       ddl-auto: validate
@@ -8,3 +10,7 @@ spring:
   docker:
     compose:
       lifecycle-management: start-only
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration-ms: ${JWT_EXPIRATION_MS}
