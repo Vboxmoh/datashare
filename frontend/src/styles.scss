@@ -1,1 +1,140 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --color-gradient-start: #ffb88c;
+  --color-gradient-end: #de6262;
+  --color-white: #ffffff;
+  --color-title: #000000;
+  --color-text: #1e1e1e;
+  --color-border: #e2e2e2;
+  --color-placeholder: #767676;
+  --color-accent: #a65a14;
+  --color-accent-text: #9c5410;
+  --color-accent-bg: #ffefe4;
+  --color-accent-border: #edb894;
+  --color-dark: #2c2c2c;
+  --color-error: #b3261e;
+  --color-error-bg: #fdecea;
+
+  --font-family: 'DM Sans', system-ui, sans-serif;
+  --radius-card: 16px;
+  --radius-control: 8px;
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-family);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-text);
+  background: linear-gradient(170deg, var(--color-gradient-start), var(--color-gradient-end));
+  background-attachment: fixed;
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: var(--color-title);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 28px;
+  line-height: 40px;
+  text-align: center;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-dark);
+  outline-offset: 2px;
+}
+
+.card {
+  width: 100%;
+  max-width: 512px;
+  padding: 24px 20px 20px;
+  background: var(--color-white);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+
+  label {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  input {
+    height: 32px;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+
+    &::placeholder {
+      color: var(--color-placeholder);
+    }
+  }
+}
+
+.btn-accent {
+  width: 100%;
+  height: 32px;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--color-accent-text);
+  background: var(--color-accent-bg);
+  border: 1px solid var(--color-accent-border);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+.btn-dark {
+  display: inline-block;
+  padding: 6px 10px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-white);
+  text-decoration: none;
+  background: var(--color-dark);
+  border: none;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.link {
+  color: var(--color-accent);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.error-message {
+  margin: 16px 0 0;
+  padding: 8px 12px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-error);
+  background: var(--color-error-bg);
+  border-radius: var(--radius-control);
+}
