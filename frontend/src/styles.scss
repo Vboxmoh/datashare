@@ -138,3 +138,19 @@ h2 {
   background: var(--color-error-bg);
   border-radius: var(--radius-control);
 }
+
+.field-error {
+  font-size: 14px;
+  line-height: 16px;
+  color: var(--color-error);
+}
+
+.field input[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.switch {
+  margin: 24px 0 16px;
+  font-size: 16px;
+  text-align: center;
+}

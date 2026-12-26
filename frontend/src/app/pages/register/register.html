@@ -1,0 +1,71 @@
+<section class="card" aria-labelledby="register-title">
+  <h2 id="register-title">Créer un compte</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="field">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        placeholder="Saisissez votre email..."
+        autocomplete="email"
+        [attr.aria-invalid]="isInvalid('email')"
+        aria-describedby="email-error"
+      />
+      @if (isInvalid('email')) {
+        <span id="email-error" class="field-error">
+          {{ form.controls.email.hasError('required') ? "L'email est obligatoire" : "L'email n'est pas valide" }}
+        </span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="password">Mot de passe</label>
+      <input
+        id="password"
+        type="password"
+        formControlName="password"
+        placeholder="Saisissez votre mot de passe..."
+        autocomplete="new-password"
+        [attr.aria-invalid]="isInvalid('password')"
+        aria-describedby="password-error"
+      />
+      @if (isInvalid('password')) {
+        <span id="password-error" class="field-error">
+          {{ form.controls.password.hasError('required') ? 'Le mot de passe est obligatoire' : 'Le mot de passe doit contenir au moins 8 caractères' }}
+        </span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="confirmPassword">Vérification du mot de passe</label>
+      <input
+        id="confirmPassword"
+        type="password"
+        formControlName="confirmPassword"
+        placeholder="Saisissez-le à nouveau"
+        autocomplete="new-password"
+        [attr.aria-invalid]="isInvalid('confirmPassword') || isMismatch()"
+        aria-describedby="confirm-error"
+      />
+      @if (isInvalid('confirmPassword')) {
+        <span id="confirm-error" class="field-error">La vérification du mot de passe est obligatoire</span>
+      } @else if (isMismatch()) {
+        <span id="confirm-error" class="field-error">Les mots de passe ne correspondent pas</span>
+      }
+    </div>
+
+    @if (errorMessage()) {
+      <p class="error-message" role="alert">{{ errorMessage() }}</p>
+    }
+
+    <p class="switch">
+      <a routerLink="/login" class="link">J'ai déjà un compte</a>
+    </p>
+
+    <button type="submit" class="btn-accent" [disabled]="loading()">
+      {{ loading() ? 'Création...' : 'Créer mon compte' }}
+    </button>
+  </form>
+</section>

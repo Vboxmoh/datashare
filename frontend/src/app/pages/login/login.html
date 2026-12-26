@@ -1,0 +1,51 @@
+<section class="card" aria-labelledby="login-title">
+  <h2 id="login-title">Connexion</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="field">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        placeholder="Saisissez votre email..."
+        autocomplete="email"
+        [attr.aria-invalid]="isInvalid('email')"
+        aria-describedby="email-error"
+      />
+      @if (isInvalid('email')) {
+        <span id="email-error" class="field-error">
+          {{ form.controls.email.hasError('required') ? "L'email est obligatoire" : "L'email n'est pas valide" }}
+        </span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="password">Mot de passe</label>
+      <input
+        id="password"
+        type="password"
+        formControlName="password"
+        placeholder="Saisissez votre mot de passe..."
+        autocomplete="current-password"
+        [attr.aria-invalid]="isInvalid('password')"
+        aria-describedby="password-error"
+      />
+      @if (isInvalid('password')) {
+        <span id="password-error" class="field-error">Le mot de passe est obligatoire</span>
+      }
+    </div>
+
+    @if (errorMessage()) {
+      <p class="error-message" role="alert">{{ errorMessage() }}</p>
+    }
+
+    <p class="switch">
+      <a routerLink="/register" class="link">Créer un compte</a>
+    </p>
+
+    <button type="submit" class="btn-accent" [disabled]="loading()">
+      {{ loading() ? 'Connexion...' : 'Connexion' }}
+    </button>
+  </form>
+</section>
