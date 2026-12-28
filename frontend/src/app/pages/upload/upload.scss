@@ -33,29 +33,6 @@
   }
 }
 
-.file-info {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 16px;
-}
-
-.file-meta {
-  flex: 1;
-  min-width: 0;
-}
-
-.file-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.file-size {
-  font-size: 14px;
-  line-height: 16px;
-}
-
 .progress {
   display: flex;
   flex-direction: column;

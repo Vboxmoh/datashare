@@ -15,5 +15,10 @@ export const routes: Routes = [
     path: 'register',
     title: 'Créer un compte - DataShare',
     loadComponent: () => import('./pages/register/register').then(m => m.Register)
+  },
+  {
+    path: 'download/:token',
+    title: 'Télécharger un fichier - DataShare',
+    loadComponent: () => import('./pages/download/download').then(m => m.Download)
   }
 ];
