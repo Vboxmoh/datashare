@@ -1,6 +1,8 @@
 import { HttpErrorResponse, HttpEventType } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { filter } from 'rxjs';
 import { FileResponse } from '../../core/models/file.model';
 import { AuthService } from '../../core/services/auth.service';
 import { FileService } from '../../core/services/file.service';
@@ -47,6 +49,26 @@ export class Upload {
   protected readonly errorMessage = signal<string | null>(null);
   protected readonly uploadedFile = signal<FileResponse | null>(null);
   protected readonly copied = signal(false);
+
+    constructor() {
+    this.router.events
+      .pipe(
+        filter(event => event instanceof NavigationEnd),
+        takeUntilDestroyed()
+      )
+      .subscribe(() => this.reset());
+  }
+
+  private reset(): void {
+    this.step.set('idle');
+    this.selectedFile.set(null);
+    this.expirationDays.set(7);
+    this.progress.set(null);
+    this.fileError.set(null);
+    this.errorMessage.set(null);
+    this.uploadedFile.set(null);
+    this.copied.set(false);
+  }
 
   protected startUpload(fileInput: HTMLInputElement): void {
     if (!this.authService.isAuthenticated()) {
