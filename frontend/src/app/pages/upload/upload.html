@@ -1,0 +1,97 @@
+<input #fileInput type="file" hidden (change)="onFileSelected($event)" />
+
+@switch (step()) {
+  @case ('idle') {
+    <section class="share">
+      <h1 class="share-title">Tu veux partager un fichier ?</h1>
+      <button type="button" class="share-button" aria-label="Choisir un fichier à partager" (click)="startUpload(fileInput)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 15V4M7 9l5-5 5 5M5 20h14" />
+        </svg>
+      </button>
+    </section>
+  }
+
+  @case ('form') {
+    <section class="card" aria-labelledby="upload-title">
+      <h2 id="upload-title">Ajouter un fichier</h2>
+
+      @if (selectedFile(); as file) {
+        <div class="file-info">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5" />
+          </svg>
+          <div class="file-meta">
+            <p class="file-name" [title]="file.name">{{ file.name }}</p>
+            <p class="file-size">{{ formatFileSize(file.size) }}</p>
+          </div>
+          <button type="button" class="btn-outline" (click)="fileInput.click()" [disabled]="progress() !== null">Changer</button>
+        </div>
+      }
+
+      <div class="field">
+        <label for="expiration">Expiration</label>
+        <select id="expiration" (change)="onExpirationChange($event)" [disabled]="progress() !== null">
+          @for (option of expirationOptions; track option.days) {
+            <option [value]="option.days" [selected]="option.days === expirationDays()">{{ option.label }}</option>
+          }
+        </select>
+      </div>
+
+      @if (fileError() ?? errorMessage(); as message) {
+        <p class="callout callout-error" role="alert">{{ message }}</p>
+      }
+
+      @if (progress() !== null) {
+        <div class="progress">
+          <label for="upload-progress">Téléversement... {{ progress() }} %</label>
+          <progress id="upload-progress" max="100" [value]="progress()"></progress>
+        </div>
+      }
+
+      <div class="actions">
+        <button type="button" class="btn-accent btn-inline" (click)="submit()" [disabled]="progress() !== null || fileError() !== null">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 15V4M7 9l5-5 5 5M5 20h14" />
+          </svg>
+          Téléverser
+        </button>
+      </div>
+    </section>
+  }
+
+  @case ('success') {
+    @if (uploadedFile(); as file) {
+      <section class="card" aria-labelledby="success-title">
+        <h2 id="success-title">Ajouter un fichier</h2>
+
+        <div class="file-info">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5" />
+          </svg>
+          <div class="file-meta">
+            <p class="file-name" [title]="file.originalName">{{ file.originalName }}</p>
+            <p class="file-size">{{ formatFileSize(file.size) }}</p>
+          </div>
+        </div>
+
+        <p class="success-text">Félicitations, ton fichier sera conservé chez nous pendant {{ expirationPhrase() }} !</p>
+
+        <div class="link-box">
+          <a [href]="file.downloadUrl" class="link">{{ file.downloadUrl }}</a>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn-accent btn-inline" (click)="copyLink()">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2" />
+              <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+            </svg>
+            Copier le lien
+          </button>
+        </div>
+        <p class="copy-feedback" aria-live="polite">{{ copied() ? 'Lien copié !' : '' }}</p>
+      </section>
+    }
+  }
+}

@@ -2,6 +2,11 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
+    path: '',
+    title: 'Partager un fichier - DataShare',
+    loadComponent: () => import('./pages/upload/upload').then(m => m.Upload)
+  },
+  {
     path: 'login',
     title: 'Connexion - DataShare',
     loadComponent: () => import('./pages/login/login').then(m => m.Login)

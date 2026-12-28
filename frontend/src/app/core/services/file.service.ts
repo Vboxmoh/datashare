@@ -1,0 +1,21 @@
+import { HttpClient, HttpEvent } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { Observable } from 'rxjs';
+import { environment } from '../../../environments/environment';
+import { FileResponse } from '../models/file.model';
+
+@Injectable({ providedIn: 'root' })
+export class FileService {
+  private readonly http = inject(HttpClient);
+  private readonly apiUrl = `${environment.apiUrl}/files`;
+
+  upload(file: File, expirationDays: number): Observable<HttpEvent<FileResponse>> {
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('expirationDays', String(expirationDays));
+    return this.http.post<FileResponse>(this.apiUrl, formData, {
+      reportProgress: true,
+      observe: 'events'
+    });
+  }
+}

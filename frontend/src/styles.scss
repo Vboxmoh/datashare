@@ -11,8 +11,18 @@
   --color-accent-bg: #ffefe4;
   --color-accent-border: #edb894;
   --color-dark: #2c2c2c;
-  --color-error: #b3261e;
-  --color-error-bg: #fdecea;
+  --color-surface: #f6f5f4;
+  --color-info-bg: #e2ecff;
+  --color-info-border: #b9cdf7;
+  --color-info-text: #2a3f72;
+  --color-warning-bg: #fff5ed;
+  --color-warning-border: #ecc9ac;
+  --color-warning-text: #8f4f1c;
+  --color-error-bg: #ffe2e2;
+  --color-error-border: #e6a3a3;
+  --color-error: #9c3333;
+  --color-disabled-bg: #f1edeb;
+  --color-disabled-text: #aea49b;
 
   --font-family: 'DM Sans', system-ui, sans-serif;
   --radius-card: 16px;
@@ -50,6 +60,10 @@ h2 {
   text-align: center;
 }
 
+p {
+  margin: 0;
+}
+
 :focus-visible {
   outline: 3px solid var(--color-dark);
   outline-offset: 2px;
@@ -75,12 +89,14 @@ h2 {
     line-height: 24px;
   }
 
-  input {
+  input,
+  select {
     height: 32px;
     padding: 0 12px;
     font-family: inherit;
     font-size: 16px;
     color: var(--color-text);
+    background: var(--color-white);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-control);
 
@@ -90,13 +106,51 @@ h2 {
   }
 }
 
+.field input[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.field-error {
+  font-size: 14px;
+  line-height: 16px;
+  color: var(--color-error);
+}
+
 .btn-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   width: 100%;
   height: 32px;
+  padding: 0 12px;
   font-family: inherit;
   font-size: 16px;
   color: var(--color-accent-text);
   background: var(--color-accent-bg);
+  border: 1px solid var(--color-accent-border);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+
+  &:disabled {
+    color: var(--color-disabled-text);
+    background: var(--color-disabled-bg);
+    border-color: var(--color-disabled-bg);
+    cursor: not-allowed;
+  }
+}
+
+.btn-inline {
+  width: auto;
+}
+
+.btn-outline {
+  height: 28px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--color-accent-text);
+  background: var(--color-white);
   border: 1px solid var(--color-accent-border);
   border-radius: var(--radius-control);
   cursor: pointer;
@@ -129,28 +183,57 @@ h2 {
   }
 }
 
-.error-message {
-  margin: 16px 0 0;
-  padding: 8px 12px;
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--color-error);
-  background: var(--color-error-bg);
-  border-radius: var(--radius-control);
-}
-
-.field-error {
-  font-size: 14px;
-  line-height: 16px;
-  color: var(--color-error);
-}
-
-.field input[aria-invalid='true'] {
-  border-color: var(--color-error);
-}
-
 .switch {
   margin: 24px 0 16px;
   font-size: 16px;
   text-align: center;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.callout {
+  margin: 16px 0 0;
+  padding: 6px 10px;
+  font-size: 14px;
+  line-height: 20px;
+  border: 1px solid;
+  border-radius: var(--radius-control);
+}
+
+.callout-info {
+  color: var(--color-info-text);
+  background: var(--color-info-bg);
+  border-color: var(--color-info-border);
+}
+
+.callout-warning {
+  color: var(--color-warning-text);
+  background: var(--color-warning-bg);
+  border-color: var(--color-warning-border);
+}
+
+.callout-error,
+.error-message {
+  color: var(--color-error);
+  background: var(--color-error-bg);
+  border-color: var(--color-error-border);
+}
+
+.error-message {
+  margin: 16px 0 0;
+  padding: 6px 10px;
+  font-size: 14px;
+  line-height: 20px;
+  border: 1px solid var(--color-error-border);
+  border-radius: var(--radius-control);
 }
