@@ -21,8 +21,6 @@
         #menuToggle
         type="button"
         class="menu-button"
-        type="button"
-        class="menu-button"
         aria-controls="mobile-navigation"
         [attr.aria-expanded]="menuOpen()"
         [attr.aria-label]="menuOpen() ? 'Fermer le menu' : 'Ouvrir le menu'"
@@ -117,7 +115,7 @@
       <p class="sidebar-footer">Copyright DataShare® 2025</p>
     </nav>
 
-    <main class="files-content" aria-labelledby="files-title">
+    <section class="files-content" aria-labelledby="files-title">
       <h1 id="files-title">Mes fichiers</h1>
 
       <div class="filters" role="group" aria-label="Filtrer les fichiers">
@@ -288,6 +286,6 @@
           </ul>
         }
       </section>
-    </main>
+    </section>
   </div>
 </div>
