@@ -13,8 +13,8 @@ import { finalize } from 'rxjs';
 import { FileResponse, FileStatus } from '../../core/models/file.model';
 import { AuthService } from '../../core/services/auth.service';
 import { FileService } from '../../core/services/file.service';
-import { formatFileSize } from '../../core/utils/file.utils';
-import { getErrorMessage } from '../../core/utils/error.utils';
+import { formatFileSize } from '../../core/utils/file-size';
+import { getErrorMessage } from '../../core/utils/http-error';
 
 type FileFilter = 'ALL' | FileStatus;
 
