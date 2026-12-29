@@ -32,8 +32,9 @@ public class FileController {
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<FileResponse> upload(@RequestParam(value = "file", required = false) MultipartFile file,
                                                @RequestParam(defaultValue = "7") int expirationDays,
+                                               @RequestParam(required = false) String password,
                                                Authentication authentication) {
-        FileResponse response = fileService.upload(file, expirationDays, authentication.getName());
+        FileResponse response = fileService.upload(file, expirationDays, password, authentication.getName());
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 

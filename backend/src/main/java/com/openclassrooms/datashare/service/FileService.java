@@ -9,6 +9,7 @@ import com.openclassrooms.datashare.exception.EmptyFileException;
 import com.openclassrooms.datashare.exception.FileTooLargeException;
 import com.openclassrooms.datashare.exception.ForbiddenFileTypeException;
 import com.openclassrooms.datashare.exception.InvalidExpirationException;
+import com.openclassrooms.datashare.exception.InvalidFilePasswordException;
 import com.openclassrooms.datashare.exception.SharedFileNotFoundException;
 import com.openclassrooms.datashare.mapper.FileMapper;
 import com.openclassrooms.datashare.repository.SharedFileRepository;
@@ -24,6 +25,7 @@ import java.util.Locale;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -34,6 +36,7 @@ public class FileService {
 
     private static final int MIN_EXPIRATION_DAYS = 1;
     private static final int MAX_EXPIRATION_DAYS = 7;
+    private static final int MIN_PASSWORD_LENGTH = 6;
     private static final int TOKEN_BYTES = 32;
     private static final int MAX_NAME_LENGTH = 255;
 
@@ -43,6 +46,7 @@ public class FileService {
     private final StorageService storageService;
     private final FileMapper fileMapper;
     private final UploadProperties uploadProperties;
+    private final PasswordEncoder passwordEncoder;
     private final String frontendUrl;
 
     public FileService(SharedFileRepository fileRepository,
@@ -50,12 +54,14 @@ public class FileService {
                        StorageService storageService,
                        FileMapper fileMapper,
                        UploadProperties uploadProperties,
+                       PasswordEncoder passwordEncoder,
                        @Value("${app.frontend-url}") String frontendUrl) {
         this.fileRepository = fileRepository;
         this.userRepository = userRepository;
         this.storageService = storageService;
         this.fileMapper = fileMapper;
         this.uploadProperties = uploadProperties;
+        this.passwordEncoder = passwordEncoder;
         this.frontendUrl = frontendUrl;
     }
 
@@ -68,9 +74,10 @@ public class FileService {
     }
 
     @Transactional
-    public FileResponse upload(MultipartFile file, int expirationDays, String ownerEmail) {
+    public FileResponse upload(MultipartFile file, int expirationDays, String password, String ownerEmail) {
         validateFile(file);
         validateExpiration(expirationDays);
+        validatePassword(password);
         User owner = userRepository.findByEmail(ownerEmail)
                 .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "Authentification requise"));
 
@@ -82,6 +89,9 @@ public class FileService {
         sharedFile.setDownloadToken(generateToken());
         sharedFile.setExpiresAt(Instant.now().plus(expirationDays, ChronoUnit.DAYS));
         sharedFile.setOwner(owner);
+        if (StringUtils.hasLength(password)) {
+            sharedFile.setPasswordHash(passwordEncoder.encode(password));
+        }
 
         try (InputStream content = file.getInputStream()) {
             storageService.save(content, sharedFile.getStoredName());
@@ -122,6 +132,12 @@ public class FileService {
     private void validateExpiration(int expirationDays) {
         if (expirationDays < MIN_EXPIRATION_DAYS || expirationDays > MAX_EXPIRATION_DAYS) {
             throw new InvalidExpirationException();
+        }
+    }
+
+    private void validatePassword(String password) {
+        if (StringUtils.hasLength(password) && password.length() < MIN_PASSWORD_LENGTH) {
+            throw new InvalidFilePasswordException();
         }
     }
 
