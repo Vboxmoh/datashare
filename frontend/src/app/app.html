@@ -1,14 +1,18 @@
-<header class="header">
-  <a routerLink="/" class="logo">DataShare</a>
-  @if (authService.isAuthenticated()) {
-    <a routerLink="/my-space" class="btn-dark">Mon espace</a>
-  } @else {
-    <a routerLink="/login" class="btn-dark">Se connecter</a>
-  }
-</header>
+@if (!fullPage()) {
+  <header class="header">
+    <a routerLink="/" class="logo">DataShare</a>
+    @if (authService.isAuthenticated()) {
+      <a routerLink="/my-space" class="btn-dark">Mon espace</a>
+    } @else {
+      <a routerLink="/login" class="btn-dark">Se connecter</a>
+    }
+  </header>
+}
 
-<main class="main">
+<main class="main" [class.main-full]="fullPage()">
   <router-outlet />
 </main>
 
-<footer class="footer">Copyright DataShare© 2025</footer>
+@if (!fullPage()) {
+  <footer class="footer">Copyright DataShare® 2025</footer>
+}

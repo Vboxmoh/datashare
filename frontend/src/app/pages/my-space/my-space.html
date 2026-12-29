@@ -1,0 +1,289 @@
+<div class="space-layout">
+  <aside class="sidebar" aria-label="Navigation de mon espace">
+    <a routerLink="/" class="brand" aria-label="DataShare, accueil">
+      DataShare
+    </a>
+
+    <nav class="sidebar-nav" aria-label="Navigation principale">
+      <a routerLink="/my-space" class="nav-link" aria-current="page">
+        Mes fichiers
+      </a>
+    </nav>
+
+    <footer class="sidebar-footer">
+      Copyright DataShare® 2025
+    </footer>
+  </aside>
+
+  <div class="space-content">
+    <header class="topbar">
+      <button
+        #menuToggle
+        type="button"
+        class="menu-button"
+        aria-controls="mobile-navigation"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="menuOpen() ? 'Fermer le menu' : 'Ouvrir le menu'"
+        (click)="toggleMenu()"
+        (keydown.escape)="closeMenu()"
+      >
+        @if (menuOpen()) {
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        } @else {
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        }
+      </button>
+
+      <span class="user-email" [title]="email()">{{ email() }}</span>
+
+      <div class="header-actions">
+        <a routerLink="/" class="btn-dark">
+          Ajouter des fichiers
+        </a>
+
+        <button type="button" class="logout-button link" (click)="logout()">
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5" />
+          </svg>
+          Déconnexion
+        </button>
+      </div>
+    </header>
+
+    <nav
+      id="mobile-navigation"
+      class="mobile-nav"
+      aria-label="Navigation mobile"
+      [hidden]="!menuOpen()"
+      (keydown.escape)="closeMenu(); menuToggle.focus()"
+    >
+      <a routerLink="/my-space" class="nav-link" aria-current="page" (click)="closeMenu()">
+        Mes fichiers
+      </a>
+
+      <a routerLink="/" class="btn-dark" (click)="closeMenu()">
+        Ajouter des fichiers
+      </a>
+
+      <button type="button" class="logout-button link" (click)="logout()">
+        <svg
+          class="icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5" />
+        </svg>
+        Déconnexion
+      </button>
+
+      <p class="sidebar-footer">Copyright DataShare® 2025</p>
+    </nav>
+
+    <section class="files-content" aria-labelledby="files-title">
+      <h1 id="files-title">Mes fichiers</h1>
+
+      <div class="filters" role="group" aria-label="Filtrer les fichiers">
+        @for (filter of filters; track filter.value) {
+          <button
+            type="button"
+            class="filter-button"
+            [class.selected]="selectedFilter() === filter.value"
+            [attr.aria-pressed]="selectedFilter() === filter.value"
+            (click)="selectFilter(filter.value)"
+          >
+            {{ filter.label }}
+          </button>
+        }
+      </div>
+
+      <p class="sr-only" role="status" aria-live="polite">
+        @if (loading()) {
+          Chargement des fichiers en cours.
+        } @else if (!errorMessage()) {
+          {{ filteredFiles().length }}
+          {{ filteredFiles().length === 1 ? 'fichier affiché' : 'fichiers affichés' }}.
+        }
+      </p>
+
+      <section
+        class="files-results"
+        aria-label="Historique des fichiers"
+        [attr.aria-busy]="loading()"
+      >
+        @if (loading()) {
+          <p class="callout callout-info">
+            Chargement de tes fichiers...
+          </p>
+        } @else if (errorMessage(); as message) {
+          <p class="callout callout-error" role="alert">
+            {{ message }}
+          </p>
+
+          <div class="actions">
+            <button type="button" class="btn-accent btn-inline" (click)="loadFiles()">
+              Réessayer
+            </button>
+          </div>
+        } @else if (filteredFiles().length === 0) {
+          <div class="empty-state">
+            <svg
+              class="empty-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            </svg>
+
+            <p>{{ emptyMessage() }}</p>
+
+            @if (files().length === 0) {
+              <a routerLink="/" class="btn-accent btn-inline">
+                Ajouter des fichiers
+              </a>
+            } @else {
+              <button
+                type="button"
+                class="btn-accent btn-inline"
+                (click)="selectFilter('ALL')"
+              >
+                Voir tous les fichiers
+              </button>
+            }
+          </div>
+        } @else {
+          <ul class="file-list">
+            @for (file of filteredFiles(); track file.id) {
+              <li class="file-row">
+                <div class="file-info">
+                  <svg
+                    class="icon file-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5" />
+                  </svg>
+
+                  <div class="file-meta">
+                    <p class="file-name" [title]="file.originalName">
+                      {{ file.originalName }}
+                    </p>
+
+                    <p class="file-size">
+                      {{ formatFileSize(file.size) }}
+                    </p>
+
+                    <p
+                      class="file-status"
+                      [class.expired]="file.status === 'EXPIRED'"
+                    >
+                      <time
+                        [attr.datetime]="file.expiresAt"
+                        [title]="expirationDate(file)"
+                      >
+                        {{ expirationLabel(file) }}
+                      </time>
+                    </p>
+                  </div>
+                </div>
+
+                <div class="file-actions">
+                  @if (file.passwordProtected) {
+                    <span
+                      class="password-indicator"
+                      role="img"
+                      aria-label="Fichier protégé par un mot de passe"
+                      title="Fichier protégé par un mot de passe"
+                    >
+                      <svg
+                        class="icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="5" y="11" width="14" height="10" rx="2" />
+                        <path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2" />
+                      </svg>
+                    </span>
+                  }
+
+                  @if (file.status === 'ACTIVE') {
+                    <a
+                      class="btn-outline access-button"
+                      [href]="file.downloadUrl"
+                      [attr.aria-label]="'Accéder au fichier ' + file.originalName"
+                    >
+                      Accéder
+                      <svg
+                        class="icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                    </a>
+                  } @else {
+                    <p class="expired-message">
+                      Ce fichier a expiré, il n'est plus stocké chez nous
+                    </p>
+                  }
+                </div>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </section>
+  </div>
+</div>

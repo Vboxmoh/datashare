@@ -9,6 +9,10 @@ export class FileService {
   private readonly http = inject(HttpClient);
   private readonly apiUrl = `${environment.apiUrl}/files`;
 
+  getFiles(): Observable<FileResponse[]> {
+    return this.http.get<FileResponse[]>(this.apiUrl);
+  }
+
   upload(file: File, expirationDays: number): Observable<HttpEvent<FileResponse>> {
     const formData = new FormData();
     formData.append('file', file);
