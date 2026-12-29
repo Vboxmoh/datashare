@@ -2,10 +2,12 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  ElementRef,
   OnInit,
   computed,
   inject,
-  signal
+  signal,
+  viewChild
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
@@ -32,6 +34,7 @@ export class MySpace implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly deleteDialog = viewChild.required<ElementRef<HTMLDialogElement>>('deleteDialog');
 
   protected readonly files = signal<FileResponse[]>([]);
   protected readonly selectedFilter = signal<FileFilter>('ALL');
@@ -39,6 +42,10 @@ export class MySpace implements OnInit {
   protected readonly errorMessage = signal<string | null>(null);
   protected readonly menuOpen = signal(false);
   protected readonly email = this.authService.email;
+  protected readonly openActionsId = signal<number | null>(null);
+  protected readonly fileToDelete = signal<FileResponse | null>(null);
+  protected readonly deleting = signal(false);
+  protected readonly deleteError = signal<string | null>(null);
 
   protected readonly formatFileSize = formatFileSize;
 
@@ -113,6 +120,53 @@ export class MySpace implements OnInit {
   protected logout(): void {
     this.authService.logout();
     void this.router.navigate(['/login']);
+  }
+
+  protected toggleActions(fileId: number): void {
+    this.openActionsId.update(openId => (openId === fileId ? null : fileId));
+  }
+
+  protected closeActions(): void {
+    this.openActionsId.set(null);
+  }
+
+  protected askDelete(file: FileResponse): void {
+    this.closeActions();
+    this.fileToDelete.set(file);
+    this.deleteError.set(null);
+    this.deleteDialog().nativeElement.showModal();
+  }
+
+  protected cancelDelete(): void {
+    this.deleteDialog().nativeElement.close();
+  }
+
+  protected onDialogClose(): void {
+    this.fileToDelete.set(null);
+    this.deleteError.set(null);
+  }
+
+  protected confirmDelete(): void {
+    const file = this.fileToDelete();
+    if (!file || this.deleting()) {
+      return;
+    }
+
+    this.deleting.set(true);
+    this.deleteError.set(null);
+
+    this.fileService.deleteFile(file.id)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.deleting.set(false))
+      )
+      .subscribe({
+        next: () => {
+          this.files.update(files => files.filter(item => item.id !== file.id));
+          this.deleteDialog().nativeElement.close();
+        },
+        error: error => this.deleteError.set(getErrorMessage(error))
+      });
   }
 
   protected expirationLabel(file: FileResponse): string {

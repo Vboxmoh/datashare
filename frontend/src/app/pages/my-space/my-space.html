@@ -254,25 +254,72 @@
                   }
 
                   @if (file.status === 'ACTIVE') {
-                    <a
-                      class="btn-outline access-button"
-                      [href]="file.downloadUrl"
-                      [attr.aria-label]="'Accéder au fichier ' + file.originalName"
-                    >
-                      Accéder
-                      <svg
-                        class="icon"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
+                    <div class="desktop-actions">
+                      <button
+                        type="button"
+                        class="btn-outline action-button"
+                        [attr.aria-label]="'Supprimer le fichier ' + file.originalName"
+                        (click)="askDelete(file)"
                       >
-                        <path d="M5 12h14M13 6l6 6-6 6" />
-                      </svg>
-                    </a>
+                        <svg
+                          class="icon"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+                        </svg>
+                        Supprimer
+                      </button>
+
+                      <a
+                        class="btn-outline action-button"
+                        [href]="file.downloadUrl"
+                        [attr.aria-label]="'Accéder au fichier ' + file.originalName"
+                      >
+                        Accéder
+                        <svg
+                          class="icon"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                      </a>
+                    </div>
+
+                    <div class="mobile-actions" (keydown.escape)="closeActions()">
+                      <button
+                        type="button"
+                        class="btn-outline kebab-button"
+                        [attr.aria-expanded]="openActionsId() === file.id"
+                        [attr.aria-controls]="'actions-' + file.id"
+                        [attr.aria-label]="'Actions pour le fichier ' + file.originalName"
+                        (click)="toggleActions(file.id)"
+                      >
+                        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <circle cx="12" cy="5" r="1.8" />
+                          <circle cx="12" cy="12" r="1.8" />
+                          <circle cx="12" cy="19" r="1.8" />
+                        </svg>
+                      </button>
+
+                      @if (openActionsId() === file.id) {
+                        <div class="actions-menu" [id]="'actions-' + file.id">
+                          <a class="actions-item" [href]="file.downloadUrl">Accéder</a>
+                          <button type="button" class="actions-item" (click)="askDelete(file)">Supprimer</button>
+                        </div>
+                      }
+                    </div>
                   } @else {
                     <p class="expired-message">
                       Ce fichier a expiré, il n'est plus stocké chez nous
@@ -286,4 +333,30 @@
       </section>
     </section>
   </div>
+
+  <dialog
+    #deleteDialog
+    class="confirm-dialog"
+    aria-labelledby="delete-title"
+    aria-describedby="delete-description"
+    (close)="onDialogClose()"
+  >
+    <h2 id="delete-title">Supprimer ce fichier ?</h2>
+    <p id="delete-description">
+      « {{ fileToDelete()?.originalName }} » sera définitivement supprimé, et son lien de partage ne fonctionnera plus.
+    </p>
+
+    @if (deleteError(); as message) {
+      <p class="callout callout-error" role="alert">{{ message }}</p>
+    }
+
+    <div class="dialog-actions">
+      <button type="button" class="btn-outline dialog-button" [disabled]="deleting()" (click)="cancelDelete()">
+        Annuler
+      </button>
+      <button type="button" class="btn-accent btn-inline dialog-button" [disabled]="deleting()" (click)="confirmDelete()">
+        {{ deleting() ? 'Suppression...' : 'Supprimer' }}
+      </button>
+    </div>
+  </dialog>
 </div>
