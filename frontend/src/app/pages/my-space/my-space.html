@@ -54,9 +54,7 @@
         }
       </button>
 
-      <a routerLink="/" class="mobile-brand" aria-label="DataShare, accueil">
-        DataShare
-      </a>
+      <span class="user-email" [title]="email()">{{ email() }}</span>
 
       <div class="header-actions">
         <a routerLink="/" class="btn-dark">

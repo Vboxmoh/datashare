@@ -17,6 +17,7 @@ import { formatFileSize } from '../../core/utils/file-size';
 import { getErrorMessage } from '../../core/utils/http-error';
 
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+
 type FileFilter = 'ALL' | FileStatus;
 
 @Component({
@@ -37,6 +38,7 @@ export class MySpace implements OnInit {
   protected readonly loading = signal(false);
   protected readonly errorMessage = signal<string | null>(null);
   protected readonly menuOpen = signal(false);
+  protected readonly email = this.authService.email;
 
   protected readonly formatFileSize = formatFileSize;
 
@@ -91,9 +93,7 @@ export class MySpace implements OnInit {
         next: files => this.files.set(files),
         error: error => {
           this.files.set([]);
-          this.errorMessage.set(
-            getErrorMessage(error)
-          );
+          this.errorMessage.set(getErrorMessage(error));
         }
       });
   }
@@ -115,7 +115,7 @@ export class MySpace implements OnInit {
     void this.router.navigate(['/login']);
   }
 
-    protected expirationLabel(file: FileResponse): string {
+  protected expirationLabel(file: FileResponse): string {
     if (file.status === 'EXPIRED') {
       return 'Expiré';
     }

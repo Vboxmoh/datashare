@@ -27,8 +27,7 @@
   );
 }
 
-.brand,
-.mobile-brand {
+.brand {
   color: var(--color-title);
   font-size: 24px;
   font-weight: 700;
@@ -114,7 +113,7 @@
 }
 
 .menu-button,
-.mobile-brand,
+.user-email,
 .mobile-nav {
   display: none;
 }
@@ -351,10 +350,15 @@
     }
   }
 
-  .mobile-brand {
-    display: inline-block;
-    font-size: 20px;
-    line-height: 28px;
+  .user-email {
+    display: block;
+    max-width: 60%;
+    margin-left: auto;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .mobile-nav:not([hidden]) {
