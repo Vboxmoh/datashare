@@ -16,6 +16,7 @@ import { FileService } from '../../core/services/file.service';
 import { formatFileSize } from '../../core/utils/file-size';
 import { getErrorMessage } from '../../core/utils/http-error';
 
+const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 type FileFilter = 'ALL' | FileStatus;
 
 @Component({
@@ -114,31 +115,14 @@ export class MySpace implements OnInit {
     void this.router.navigate(['/login']);
   }
 
-  protected expirationLabel(file: FileResponse): string {
+    protected expirationLabel(file: FileResponse): string {
     if (file.status === 'EXPIRED') {
       return 'Expiré';
     }
 
-    const remaining = new Date(file.expiresAt).getTime() - Date.now();
-    const hour = 60 * 60 * 1000;
-    const day = 24 * hour;
+    const days = Math.ceil((new Date(file.expiresAt).getTime() - Date.now()) / ONE_DAY_MS);
 
-    if (remaining <= 0) {
-      return 'Expiration atteinte';
-    }
-
-    if (remaining < hour) {
-      return 'Expire dans moins d’une heure';
-    }
-
-    if (remaining < day) {
-      const hours = Math.ceil(remaining / hour);
-      return `Expire dans ${hours} ${hours === 1 ? 'heure' : 'heures'}`;
-    }
-
-    const days = Math.ceil(remaining / day);
-
-    return `Expire dans ${days} ${days === 1 ? 'jour' : 'jours'}`;
+    return days <= 1 ? 'Expire demain' : `Expire dans ${days} jours`;
   }
 
   protected expirationDate(file: FileResponse): string {
