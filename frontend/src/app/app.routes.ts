@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -15,6 +16,12 @@ export const routes: Routes = [
     path: 'register',
     title: 'Créer un compte - DataShare',
     loadComponent: () => import('./pages/register/register').then(m => m.Register)
+  },
+  {
+    path: 'my-space',
+    title: 'Mon espace - DataShare',
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/my-space/my-space').then(m => m.MySpace)
   },
   {
     path: 'download/:token',

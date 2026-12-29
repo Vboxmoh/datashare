@@ -18,6 +18,7 @@ import java.security.SecureRandom;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Base64;
+import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
@@ -55,6 +56,14 @@ public class FileService {
         this.fileMapper = fileMapper;
         this.uploadProperties = uploadProperties;
         this.frontendUrl = frontendUrl;
+    }
+
+    @Transactional(readOnly = true)
+    public List<FileResponse> getFiles(String ownerEmail) {
+        return fileRepository.findAllByOwner_EmailOrderByCreatedAtDescIdDesc(ownerEmail)
+                .stream()
+                .map(this::toResponse)
+                .toList();
     }
 
     @Transactional
