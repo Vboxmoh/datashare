@@ -20,7 +20,6 @@ type FileFilter = 'ALL' | FileStatus;
 
 @Component({
   selector: 'app-my-space',
-  standalone: true,
   imports: [RouterLink],
   templateUrl: './my-space.html',
   styleUrl: './my-space.scss',
@@ -32,21 +31,21 @@ export class MySpace implements OnInit {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
 
-  readonly files = signal<FileResponse[]>([]);
-  readonly selectedFilter = signal<FileFilter>('ALL');
-  readonly loading = signal(false);
-  readonly errorMessage = signal<string | null>(null);
-  readonly menuOpen = signal(false);
+  protected readonly files = signal<FileResponse[]>([]);
+  protected readonly selectedFilter = signal<FileFilter>('ALL');
+  protected readonly loading = signal(false);
+  protected readonly errorMessage = signal<string | null>(null);
+  protected readonly menuOpen = signal(false);
 
-  readonly formatFileSize = formatFileSize;
+  protected readonly formatFileSize = formatFileSize;
 
-  readonly filters: { value: FileFilter; label: string }[] = [
+  protected readonly filters: { value: FileFilter; label: string }[] = [
     { value: 'ALL', label: 'Tous' },
     { value: 'ACTIVE', label: 'Actifs' },
     { value: 'EXPIRED', label: 'Expiré' }
   ];
 
-  readonly filteredFiles = computed(() => {
+  protected readonly filteredFiles = computed(() => {
     const filter = this.selectedFilter();
     const files = this.files();
 
@@ -55,7 +54,7 @@ export class MySpace implements OnInit {
       : files.filter(file => file.status === filter);
   });
 
-  readonly emptyMessage = computed(() => {
+  protected readonly emptyMessage = computed(() => {
     if (this.files().length === 0) {
       return "Tu n'as encore partagé aucun fichier.";
     }
@@ -74,7 +73,7 @@ export class MySpace implements OnInit {
     this.loadFiles();
   }
 
-  loadFiles(): void {
+  protected loadFiles(): void {
     if (this.loading()) {
       return;
     }
@@ -98,24 +97,24 @@ export class MySpace implements OnInit {
       });
   }
 
-  selectFilter(filter: FileFilter): void {
+  protected selectFilter(filter: FileFilter): void {
     this.selectedFilter.set(filter);
   }
 
-  toggleMenu(): void {
+  protected toggleMenu(): void {
     this.menuOpen.update(open => !open);
   }
 
-  closeMenu(): void {
+  protected closeMenu(): void {
     this.menuOpen.set(false);
   }
 
-  logout(): void {
+  protected logout(): void {
     this.authService.logout();
     void this.router.navigate(['/login']);
   }
 
-  expirationLabel(file: FileResponse): string {
+  protected expirationLabel(file: FileResponse): string {
     if (file.status === 'EXPIRED') {
       return 'Expiré';
     }
@@ -142,7 +141,7 @@ export class MySpace implements OnInit {
     return `Expire dans ${days} ${days === 1 ? 'jour' : 'jours'}`;
   }
 
-  expirationDate(file: FileResponse): string {
+  protected expirationDate(file: FileResponse): string {
     return this.expirationDateFormatter.format(new Date(file.expiresAt));
   }
 }
