@@ -92,7 +92,7 @@ export class MySpace implements OnInit {
         error: error => {
           this.files.set([]);
           this.errorMessage.set(
-            getErrorMessage(error, "Impossible de récupérer tes fichiers.")
+            getErrorMessage(error)
           );
         }
       });
