@@ -9,6 +9,7 @@ import com.openclassrooms.datashare.exception.EmptyFileException;
 import com.openclassrooms.datashare.exception.FileTooLargeException;
 import com.openclassrooms.datashare.exception.ForbiddenFileTypeException;
 import com.openclassrooms.datashare.exception.InvalidExpirationException;
+import com.openclassrooms.datashare.exception.SharedFileNotFoundException;
 import com.openclassrooms.datashare.mapper.FileMapper;
 import com.openclassrooms.datashare.repository.SharedFileRepository;
 import com.openclassrooms.datashare.repository.UserRepository;
@@ -94,6 +95,15 @@ public class FileService {
             storageService.delete(sharedFile.getStoredName());
             throw ex;
         }
+    }
+
+    @Transactional
+    public void delete(Long id, String ownerEmail) {
+        SharedFile file = fileRepository.findByIdAndOwner_Email(id, ownerEmail)
+                .orElseThrow(SharedFileNotFoundException::new);
+        fileRepository.delete(file);
+        fileRepository.flush();
+        storageService.delete(file.getStoredName());
     }
 
     private void validateFile(MultipartFile file) {

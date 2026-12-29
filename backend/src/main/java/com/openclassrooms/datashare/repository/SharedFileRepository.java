@@ -10,4 +10,6 @@ public interface SharedFileRepository extends JpaRepository<SharedFile, Long> {
     Optional<SharedFile> findByDownloadToken(String downloadToken);
 
     List<SharedFile> findAllByOwner_EmailOrderByCreatedAtDescIdDesc(String ownerEmail);
+
+    Optional<SharedFile> findByIdAndOwner_Email(Long id, String ownerEmail);
 }
