@@ -16,7 +16,7 @@
         <mxCell id="zone-browser" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#999999;fontSize=14;fontColor=#555555;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;arcSize=6;" value="Navigateur" vertex="1">
           <mxGeometry height="120" width="860" x="40" y="190" as="geometry" />
         </mxCell>
-        <mxCell id="front" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#1a1a1a;" value="&lt;b&gt;Front Angular 19&lt;/b&gt;&lt;br&gt;application web responsive" vertex="1">
+        <mxCell id="front" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#1a1a1a;" value="&lt;b&gt;Front Angular 22&lt;/b&gt;&lt;br&gt;application web responsive" vertex="1">
           <mxGeometry height="70" width="340" x="300" y="220" as="geometry" />
         </mxCell>
         <mxCell id="e-user-front" edge="1" parent="1" source="user" style="edgeStyle=orthogonalEdgeStyle;html=1;fontSize=12;fontColor=#333333;strokeColor=#333333;labelBackgroundColor=#ffffff;" target="front" value="dépose et gère ses fichiers">
@@ -38,7 +38,7 @@
         <mxCell id="zone-server" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#999999;fontSize=14;fontColor=#555555;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;arcSize=4;" value="Serveur (PC de dev)" vertex="1">
           <mxGeometry height="410" width="860" x="40" y="380" as="geometry" />
         </mxCell>
-        <mxCell id="zone-api" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f9f1;strokeColor=#82b366;fontSize=14;fontStyle=1;fontColor=#1a1a1a;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;arcSize=6;" value="API Spring Boot 3 · Java 21" vertex="1">
+        <mxCell id="zone-api" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f9f1;strokeColor=#82b366;fontSize=14;fontStyle=1;fontColor=#1a1a1a;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;arcSize=6;" value="API Spring Boot 4 · Java 21" vertex="1">
           <mxGeometry height="150" width="780" x="80" y="420" as="geometry" />
         </mxCell>
         <mxCell id="api-rest" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontColor=#1a1a1a;" value="&lt;b&gt;API REST /api&lt;/b&gt;&lt;br&gt;controllers · services · repositories" vertex="1">
@@ -55,7 +55,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e-purge-api" edge="1" parent="1" source="purge" style="html=1;fontSize=12;fontColor=#333333;strokeColor=#333333;dashed=1;labelBackgroundColor=#ffffff;" target="api-rest" value="appelle le service&lt;br&gt;de fichiers">
+        <mxCell id="e-purge-api" edge="1" parent="1" source="purge" style="html=1;fontSize=12;fontColor=#333333;strokeColor=#333333;dashed=1;labelBackgroundColor=#ffffff;" target="api-rest" value="supprime les fichiers expirés&lt;br&gt;(disque + base)">
           <mxGeometry relative="1" y="-25" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>
@@ -158,7 +158,7 @@
         <mxCell id="f-pages" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#1a1a1a;" value="&lt;b&gt;Pages&lt;/b&gt;&lt;br&gt;connexion, inscription, upload, téléchargement, mon espace" vertex="1">
           <mxGeometry height="80" width="230" x="330" y="120" as="geometry" />
         </mxCell>
-        <mxCell id="f-services" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#1a1a1a;" value="&lt;b&gt;Services HTTP&lt;/b&gt;&lt;br&gt;AuthService, FileService" vertex="1">
+        <mxCell id="f-services" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#1a1a1a;" value="&lt;b&gt;Services HTTP&lt;/b&gt;&lt;br&gt;AuthService, FileService, DownloadService" vertex="1">
           <mxGeometry height="80" width="230" x="590" y="120" as="geometry" />
         </mxCell>
         <mxCell id="f-interceptor" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#1a1a1a;" value="&lt;b&gt;Intercepteur JWT&lt;/b&gt;&lt;br&gt;ajoute le token à chaque requête" vertex="1">
