@@ -5,6 +5,8 @@ import { catchError, throwError } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { AuthService } from '../services/auth.service';
 
+const ROUTES_WITHOUT_LOGOUT = ['/auth/', '/download/'];
+
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
   const router = inject(Router);
@@ -17,7 +19,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(request).pipe(
     catchError((error: HttpErrorResponse) => {
-      if (error.status === 401 && token && !req.url.includes('/auth/')) {
+      const keepsSession = ROUTES_WITHOUT_LOGOUT.some(route => req.url.includes(route));
+      if (error.status === 401 && token && !keepsSession) {
         authService.logout();
         router.navigate(['/login']);
       }

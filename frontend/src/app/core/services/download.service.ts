@@ -13,7 +13,8 @@ export class DownloadService {
     return this.http.get<DownloadInfo>(`${this.apiUrl}/${encodeURIComponent(token)}`);
   }
 
-  download(token: string): Observable<Blob> {
-    return this.http.post(`${this.apiUrl}/${encodeURIComponent(token)}`, null, { responseType: 'blob' });
+  download(token: string, password?: string): Observable<Blob> {
+    const body = password ? { password } : null;
+    return this.http.post(`${this.apiUrl}/${encodeURIComponent(token)}`, body, { responseType: 'blob' });
   }
 }

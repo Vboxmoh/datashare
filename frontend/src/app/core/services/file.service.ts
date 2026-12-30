@@ -13,10 +13,13 @@ export class FileService {
     return this.http.get<FileResponse[]>(this.apiUrl);
   }
 
-  upload(file: File, expirationDays: number): Observable<HttpEvent<FileResponse>> {
+  upload(file: File, expirationDays: number, password?: string): Observable<HttpEvent<FileResponse>> {
     const formData = new FormData();
     formData.append('file', file);
     formData.append('expirationDays', String(expirationDays));
+    if (password) {
+      formData.append('password', password);
+    }
     return this.http.post<FileResponse>(this.apiUrl, formData, {
       reportProgress: true,
       observe: 'events'

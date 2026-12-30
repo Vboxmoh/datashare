@@ -39,8 +39,33 @@
       </p>
     }
 
+    @if (file.passwordProtected) {
+      <div class="field">
+        <label for="download-password">Mot de passe</label>
+        <input
+          id="download-password"
+          type="password"
+          placeholder="Saisissez le mot de passe..."
+          autocomplete="off"
+          [value]="password()"
+          [attr.aria-invalid]="passwordError() !== null"
+          aria-describedby="download-password-error"
+          (input)="onPasswordInput($event)"
+          (keydown.enter)="download()"
+        />
+        @if (passwordError(); as message) {
+          <span id="download-password-error" class="field-error" role="alert">{{ message }}</span>
+        }
+      </div>
+    }
+
     <div class="actions">
-      <button type="button" class="btn-accent" (click)="download()" [disabled]="downloading()">
+      <button
+        type="button"
+        class="btn-accent"
+        (click)="download()"
+        [disabled]="downloading() || (file.passwordProtected && password().length === 0)"
+      >
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
         </svg>

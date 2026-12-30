@@ -30,6 +30,24 @@
       }
 
       <div class="field">
+        <label for="file-password">Mot de passe</label>
+        <input
+          id="file-password"
+          type="password"
+          placeholder="Optionnel"
+          autocomplete="new-password"
+          [value]="password()"
+          [disabled]="progress() !== null"
+          [attr.aria-invalid]="passwordError() !== null"
+          aria-describedby="file-password-error"
+          (input)="onPasswordInput($event)"
+        />
+        @if (passwordError(); as message) {
+          <span id="file-password-error" class="field-error">{{ message }}</span>
+        }
+      </div>
+
+      <div class="field">
         <label for="expiration">Expiration</label>
         <select id="expiration" (change)="onExpirationChange($event)" [disabled]="progress() !== null">
           @for (option of expirationOptions; track option.days) {
@@ -50,7 +68,12 @@
       }
 
       <div class="actions">
-        <button type="button" class="btn-accent btn-inline" (click)="submit()" [disabled]="progress() !== null || fileError() !== null">
+        <button
+          type="button"
+          class="btn-accent btn-inline"
+          (click)="submit()"
+          [disabled]="progress() !== null || fileError() !== null || passwordError() !== null"
+        >
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 15V4M7 9l5-5 5 5M5 20h14" />
           </svg>

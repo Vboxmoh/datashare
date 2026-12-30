@@ -21,6 +21,8 @@ export class Download {
   protected readonly downloading = signal(false);
   protected readonly info = signal<DownloadInfo | null>(null);
   protected readonly errorMessage = signal<string | null>(null);
+  protected readonly password = signal('');
+  protected readonly passwordError = signal<string | null>(null);
 
   constructor() {
     this.loadInfo();
@@ -30,20 +32,30 @@ export class Download {
     return Math.ceil((new Date(expiresAt).getTime() - Date.now()) / ONE_DAY_MS);
   }
 
+  protected onPasswordInput(event: Event): void {
+    this.password.set((event.target as HTMLInputElement).value);
+    this.passwordError.set(null);
+  }
+
   protected download(): void {
     const file = this.info();
-    if (!file) {
+    if (!file || this.downloading() || (file.passwordProtected && !this.password())) {
       return;
     }
     this.downloading.set(true);
-    this.downloadService.download(this.token).subscribe({
+    this.passwordError.set(null);
+    this.downloadService.download(this.token, file.passwordProtected ? this.password() : undefined).subscribe({
       next: blob => {
         this.saveBlob(blob, file.originalName);
         this.downloading.set(false);
       },
-      error: () => {
+      error: (error: HttpErrorResponse) => {
         this.downloading.set(false);
-        this.loadInfo();
+        if (error.status === 401) {
+          this.passwordError.set('Le mot de passe est incorrect.');
+        } else {
+          this.loadInfo();
+        }
       }
     });
   }

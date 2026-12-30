@@ -1,7 +1,7 @@
 import { HttpErrorResponse, HttpEventType } from '@angular/common/http';
-import { Component, inject, signal } from '@angular/core';
-import { NavigationEnd, Router } from '@angular/router';
+import { Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 import { FileResponse } from '../../core/models/file.model';
 import { AuthService } from '../../core/services/auth.service';
@@ -10,6 +10,7 @@ import { formatFileSize } from '../../core/utils/file-size';
 import { getErrorMessage } from '../../core/utils/http-error';
 
 const MAX_FILE_SIZE = 1024 * 1024 * 1024;
+const MIN_PASSWORD_LENGTH = 6;
 
 interface ExpirationOption {
   days: number;
@@ -44,30 +45,27 @@ export class Upload {
   protected readonly step = signal<UploadStep>('idle');
   protected readonly selectedFile = signal<File | null>(null);
   protected readonly expirationDays = signal(7);
+  protected readonly password = signal('');
   protected readonly progress = signal<number | null>(null);
   protected readonly fileError = signal<string | null>(null);
   protected readonly errorMessage = signal<string | null>(null);
   protected readonly uploadedFile = signal<FileResponse | null>(null);
   protected readonly copied = signal(false);
 
-    constructor() {
+  protected readonly passwordError = computed(() => {
+    const value = this.password();
+    return value.length > 0 && value.length < MIN_PASSWORD_LENGTH
+      ? 'Le mot de passe doit contenir au moins 6 caractères'
+      : null;
+  });
+
+  constructor() {
     this.router.events
       .pipe(
         filter(event => event instanceof NavigationEnd),
         takeUntilDestroyed()
       )
       .subscribe(() => this.reset());
-  }
-
-  private reset(): void {
-    this.step.set('idle');
-    this.selectedFile.set(null);
-    this.expirationDays.set(7);
-    this.progress.set(null);
-    this.fileError.set(null);
-    this.errorMessage.set(null);
-    this.uploadedFile.set(null);
-    this.copied.set(false);
   }
 
   protected startUpload(fileInput: HTMLInputElement): void {
@@ -101,14 +99,18 @@ export class Upload {
     this.expirationDays.set(Number((event.target as HTMLSelectElement).value));
   }
 
+  protected onPasswordInput(event: Event): void {
+    this.password.set((event.target as HTMLInputElement).value);
+  }
+
   protected submit(): void {
     const file = this.selectedFile();
-    if (!file || this.fileError()) {
+    if (!file || this.fileError() || this.passwordError()) {
       return;
     }
     this.errorMessage.set(null);
     this.progress.set(0);
-    this.fileService.upload(file, this.expirationDays()).subscribe({
+    this.fileService.upload(file, this.expirationDays(), this.password()).subscribe({
       next: event => {
         if (event.type === HttpEventType.UploadProgress && event.total) {
           this.progress.set(Math.round((100 * event.loaded) / event.total));
@@ -135,5 +137,17 @@ export class Upload {
       return;
     }
     navigator.clipboard.writeText(file.downloadUrl).then(() => this.copied.set(true));
+  }
+
+  private reset(): void {
+    this.step.set('idle');
+    this.selectedFile.set(null);
+    this.expirationDays.set(7);
+    this.password.set('');
+    this.progress.set(null);
+    this.fileError.set(null);
+    this.errorMessage.set(null);
+    this.uploadedFile.set(null);
+    this.copied.set(false);
   }
 }
