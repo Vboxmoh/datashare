@@ -215,6 +215,11 @@
                       {{ formatFileSize(file.size) }}
                     </p>
 
+                    <p class="file-size">
+                      Envoyé le
+                      <time [attr.datetime]="file.createdAt">{{ sentDate(file) }}</time>
+                    </p>
+
                     <p
                       class="file-status"
                       [class.expired]="file.status === 'EXPIRED'"

@@ -37,7 +37,7 @@ export class MySpace implements OnInit {
   private readonly deleteDialog = viewChild.required<ElementRef<HTMLDialogElement>>('deleteDialog');
 
   protected readonly files = signal<FileResponse[]>([]);
-  protected readonly selectedFilter = signal<FileFilter>('ALL');
+  protected readonly selectedFilter = signal<FileFilter>('ACTIVE');
   protected readonly loading = signal(false);
   protected readonly errorMessage = signal<string | null>(null);
   protected readonly menuOpen = signal(false);
@@ -72,6 +72,10 @@ export class MySpace implements OnInit {
     return this.selectedFilter() === 'ACTIVE'
       ? "Tu n'as aucun fichier actif."
       : "Tu n'as aucun fichier expiré.";
+  });
+
+  private readonly sentDateFormatter = new Intl.DateTimeFormat('fr-FR', {
+    dateStyle: 'long'
   });
 
   private readonly expirationDateFormatter = new Intl.DateTimeFormat('fr-FR', {
@@ -181,5 +185,9 @@ export class MySpace implements OnInit {
 
   protected expirationDate(file: FileResponse): string {
     return this.expirationDateFormatter.format(new Date(file.expiresAt));
+  }
+
+  protected sentDate(file: FileResponse): string {
+    return this.sentDateFormatter.format(new Date(file.createdAt));
   }
 }

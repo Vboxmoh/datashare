@@ -19,6 +19,7 @@
       <div class="file-meta">
         <p class="file-name" [title]="file.originalName">{{ file.originalName }}</p>
         <p class="file-size">{{ formatFileSize(file.size) }}</p>
+        <p class="file-size" [title]="file.mimeType ?? ''">Type : {{ file.mimeType ?? 'inconnu' }}</p>
       </div>
     </div>
 
