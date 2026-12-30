@@ -64,12 +64,14 @@ class DownloadControllerIntegrationTest extends AbstractIntegrationTest {
 
     @Test
     void link_info_is_public_and_describes_the_file() throws Exception {
-        // D1 - Sans être connecté, le destinataire voit le nom, la taille et si le fichier est protégé
+        // D1 - Sans être connecté, le destinataire voit le nom, le type, la taille, la date d'expiration
+        // et si le fichier est protégé (métadonnées demandées par l'US02)
         String linkToken = uploadAndGetLinkToken("rapport.pdf", null);
 
         mockMvc.perform(get("/api/download/{token}", linkToken))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.originalName").value("rapport.pdf"))
+                .andExpect(jsonPath("$.mimeType").value("application/pdf"))
                 .andExpect(jsonPath("$.size").value(CONTENT.length))
                 .andExpect(jsonPath("$.expiresAt").exists())
                 .andExpect(jsonPath("$.passwordProtected").value(false));
@@ -112,7 +114,7 @@ class DownloadControllerIntegrationTest extends AbstractIntegrationTest {
 
     @Test
     void expired_link_returns_410() throws Exception {
-        // D5 - Un lien expiré renvoie 410 Gone, en consultation comme en téléchargement
+        // D5 - Un lien expiré (pas encore purgé) renvoie 410 Gone, en consultation comme en téléchargement
         String linkToken = uploadAndGetLinkToken("rapport.pdf", null);
         expire(linkToken);
 

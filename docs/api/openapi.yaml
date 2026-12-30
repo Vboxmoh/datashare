@@ -265,6 +265,10 @@ components:
       properties:
         originalName:
           type: string
+        mimeType:
+          type: string
+          nullable: true
+          description: Type du fichier (ex. application/pdf), absent si le navigateur ne l'a pas fourni
         size:
           type: integer
           format: int64
