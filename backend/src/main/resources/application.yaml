@@ -35,3 +35,7 @@ upload:
 
 app:
   frontend-url: ${FRONTEND_URL:http://localhost:4200}
+
+purge:
+  cron: ${PURGE_CRON:0 0 3 * * *}
+  zone: Europe/Paris
