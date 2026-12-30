@@ -1,13 +1,11 @@
 package com.openclassrooms.datashare;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
-class DatashareApplicationTests {
+class DatashareApplicationTests extends AbstractIntegrationTest {
 
-	@Test
-	void contextLoads() {
-	}
-
+    // Vérifie que l'application démarre entièrement (beans, sécurité, JPA validé contre le vrai schéma)
+    @Test
+    void contextLoads() {
+    }
 }

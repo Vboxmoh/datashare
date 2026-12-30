@@ -1,0 +1,9 @@
+jwt:
+  secret: ZGF0YXNoYXJlLXRlc3Qtc2VjcmV0LWtleS1ub3QtZm9yLXByb2R1Y3Rpb24=
+  expiration-ms: 3600000
+
+storage:
+  path: ./target/test-storage
+
+purge:
+  cron: "-"
