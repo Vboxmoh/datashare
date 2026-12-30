@@ -14,5 +14,5 @@ public interface SharedFileRepository extends JpaRepository<SharedFile, Long> {
 
     Optional<SharedFile> findByIdAndOwner_Email(Long id, String ownerEmail);
 
-    List<SharedFile> findAllByPurgedFalseAndExpiresAtLessThanEqual(Instant now);
+    List<SharedFile> findAllByExpiresAtLessThanEqual(Instant now);
 }

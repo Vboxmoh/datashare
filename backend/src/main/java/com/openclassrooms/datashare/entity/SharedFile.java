@@ -45,9 +45,6 @@ public class SharedFile {
     @Column(nullable = false)
     private Instant expiresAt;
 
-    @Column(nullable = false)
-    private boolean purged;
-
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
     private Instant createdAt;

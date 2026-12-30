@@ -14,11 +14,10 @@ CREATE TABLE files (
     download_token VARCHAR(64)  NOT NULL UNIQUE,
     password_hash  VARCHAR(255),
     expires_at     TIMESTAMPTZ  NOT NULL,
-    purged         BOOLEAN      NOT NULL DEFAULT FALSE,
     created_at     TIMESTAMPTZ  NOT NULL DEFAULT now(),
     user_id        BIGINT       NOT NULL REFERENCES users (id) ON DELETE CASCADE,
     CHECK (expires_at > created_at)
 );
 
 CREATE INDEX idx_files_user_id ON files (user_id);
-CREATE INDEX idx_files_purge ON files (expires_at) WHERE purged = FALSE;
+CREATE INDEX idx_files_expires_at ON files (expires_at);

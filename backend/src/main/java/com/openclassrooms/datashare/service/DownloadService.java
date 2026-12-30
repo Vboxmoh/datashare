@@ -45,7 +45,7 @@ public class DownloadService {
     private SharedFile findAvailable(String token) {
         SharedFile file = fileRepository.findByDownloadToken(token)
                 .orElseThrow(LinkNotFoundException::new);
-        if (file.isPurged() || !file.getExpiresAt().isAfter(Instant.now())) {
+        if (!file.getExpiresAt().isAfter(Instant.now())) {
             throw new FileExpiredException();
         }
         return file;

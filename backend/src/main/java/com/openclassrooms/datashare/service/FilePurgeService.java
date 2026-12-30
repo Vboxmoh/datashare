@@ -22,12 +22,12 @@ public class FilePurgeService {
     @Scheduled(cron = "${purge.cron}", zone = "${purge.zone}")
     @Transactional
     public int purgeExpiredFiles() {
-        List<SharedFile> expiredFiles = fileRepository.findAllByPurgedFalseAndExpiresAtLessThanEqual(Instant.now());
+        List<SharedFile> expiredFiles = fileRepository.findAllByExpiresAtLessThanEqual(Instant.now());
         int purgedCount = 0;
         for (SharedFile file : expiredFiles) {
             try {
                 storageService.delete(file.getStoredName());
-                file.setPurged(true);
+                fileRepository.delete(file);
                 purgedCount++;
             } catch (StorageException ex) {
                 log.error("Purge impossible pour le fichier {}", file.getId(), ex);
