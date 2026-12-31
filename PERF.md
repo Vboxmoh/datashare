@@ -4,7 +4,7 @@
 
 | Mesure | Résultat | Objectif | Verdict |
 |---|---|---|---|
-| Téléchargement sous charge (20 utilisateurs) – p95 | **126 ms** | < 500 ms | ✅ |
+| Téléchargement sous charge (20 utilisateurs) – p95 | **179 ms** | < 500 ms | ✅ |
 | Téléchargement sous charge – taux d'erreurs | **0 %** | < 1 % | ✅ |
 | Bundle initial du front (transféré) | **73 ko** (268 ko non compressé) | < 500 ko | ✅ |
 | CSS par composant | 7,07 ko pour Mon espace | < 4 ko (avertissement), < 8 ko (erreur) | ⚠️ avertissement, documenté |
@@ -38,11 +38,11 @@ Le **p95** (95 % des requêtes sont plus rapides que cette valeur) est préfér�
 
 | Métrique | Valeur |
 |---|---|
-| Requêtes | 1 556 (1 553 téléchargements + 3 de préparation) |
+| Requêtes | 1 543 (1 540 téléchargements + 3 de préparation) |
 | Débit | 14,6 requêtes/s, **15 Mo/s** reçus (1,6 Go au total) |
-| Temps de réponse | moyenne **74 ms**, médiane **67 ms**, p90 110 ms, **p95 126 ms**, maximum 885 ms |
-| Erreurs | **0 %** (0 sur 1 556) |
-| Vérifications | **100 %** (3 106 sur 3 106) |
+| Temps de réponse | moyenne **83 ms**, médiane **68 ms**, p90 128 ms, **p95 179 ms**, maximum 636 ms |
+| Erreurs | **0 %** (0 sur 1 543) |
+| Vérifications | **100 %** (3 080 sur 3 080) |
 | Seuils | ✅ p95 < 500 ms · ✅ erreurs < 1 % · ✅ vérifications > 99 % |
 
 ![Résumé du test k6](docs/perf/k6-summary.png)
@@ -60,9 +60,9 @@ Processus de l'API identifié par le port 8080 (`Get-NetTCPConnection -LocalPort
 ![Processus de l'API au repos](docs/perf/server-idle.png)
 
 ### 2.5 Interprétation
-- **L'objectif est atteint avec une large marge** : le p95 de 126 ms est 4 fois plus bas que le seuil, pour des fichiers de 1 Mo.
+- **L'objectif est atteint avec une large marge** : le p95 de 179 ms est près de 3 fois plus bas que le seuil, pour des fichiers de 1 Mo.
 - **Aucune erreur et aucun fichier incomplet** sur plus de 1 500 téléchargements : l'API reste fiable sous charge simultanée.
-- **Le pic à 885 ms est isolé** : il correspond au démarrage à froid (la JVM n'a pas encore optimisé le code au moment des premières requêtes). Le p95 montre qu'il ne représente pas le comportement normal.
+- **Le pic à 636 ms est isolé** : il correspond au démarrage à froid (la JVM n'a pas encore optimisé le code au moment des premières requêtes). Le p95 montre qu'il ne représente pas le comportement normal.
 - **L'API consomme peu** : moins de 1 % du processeur de la machine, et une mémoire stable entre 190 et 250 Mo, sans fuite. Servir un fichier est un travail léger : lecture du disque et recopie sur le réseau, sans calcul.
 - **La charge du poste (≈ 33 %) vient surtout de Docker** : k6, qui génère les 20 utilisateurs, et la couche réseau de Docker, qui fait transiter 15 Mo/s vers l'API. C'est un effet de la mesure : le générateur de charge tourne sur la même machine que l'application.
 
@@ -129,7 +129,7 @@ Valeurs de référence à comparer à chaque version et après chaque mise à jo
 
 | Métrique | Référence | Seuil d'alerte | Outil |
 |---|---|---|---|
-| Temps de réponse du téléchargement (p95) | 126 ms | > 500 ms | k6 (`perf/k6/download-test.js`) |
+| Temps de réponse du téléchargement (p95) | 179 ms | > 500 ms | k6 (`perf/k6/download-test.js`) |
 | Taux d'erreurs sous charge | 0 % | > 1 % | k6 |
 | Débit du téléchargement | 15 Mo/s pour 20 utilisateurs | baisse > 20 % | k6 |
 | Bundle initial transféré | 73 ko | > 500 ko | `ng build` (budget Angular) |

@@ -205,7 +205,7 @@ Contrat complet : [`docs/api/openapi.yaml`](docs/api/openapi.yaml) (OpenAPI 3).
 |---|---|
 | [`TESTING.md`](TESTING.md) | plan de tests : 60 tests back (unitaires + intégration), 3 scénarios E2E Cypress, critères d'acceptation, **couverture back de 94 %** (objectif 70 %) |
 | [`SECURITY.md`](SECURITY.md) | scans `npm audit` et Trivy, analyse des résultats et décisions de sécurité |
-| [`PERF.md`](PERF.md) | test de charge k6 (p95 de 126 ms), budget du front, Lighthouse (100 / 100 / 100) |
+| [`PERF.md`](PERF.md) | test de charge k6 (p95 de 179 ms), budget du front, Lighthouse (100 / 100 / 100) |
 | [`MAINTENANCE.md`](MAINTENANCE.md) | procédures de mise à jour des dépendances, fréquences et risques |
 
 Commandes principales :
